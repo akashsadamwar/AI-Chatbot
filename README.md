@@ -1,43 +1,77 @@
-# AI Cybersecurity Chatbot
+# AI-Chatbot
 
-An intent-based chatbot for a cybersecurity services company. It can answer common customer questions about services, penetration testing, incident response, cryptography, hashing, phishing, pricing, and contact details.
+AI-Chatbot is a cybersecurity support assistant built with an intent-based conversation engine. It answers common customer questions about security services, penetration testing, incident response, cryptography, hashing, phishing awareness, pricing, and contact details.
 
-The original assignment notebook is still included, but the project now has a modern, dependency-free Python implementation that is much easier to run than the old TensorFlow 1.x/tflearn workflow.
+The project is simple to run, easy to customize, and designed as a clean starting point for an end-to-end chatbot.
 
-## Project Structure
+## Try It Fast
 
-| File | Purpose |
-| --- | --- |
-| `chatbot.py` | Main chatbot engine and command-line interface |
-| `intents.json` | Training phrases and responses grouped by intent |
-| `test_chatbot.py` | Small regression test suite |
-| `Chatbot.ipynb` | Original notebook version of the assignment |
-| `Report.docx` | Assignment report |
-
-## Requirements
-
-- Python 3.10 or newer
-- No third-party Python packages required
-
-## Run the Chatbot
-
-Send one message:
+Run one question from the terminal:
 
 ```bash
 python chatbot.py --message "What is cryptography?"
 ```
 
-Start an interactive chat:
+Start a live chat session:
 
 ```bash
 python chatbot.py
 ```
 
-Show the predicted intent and confidence:
+Check the predicted intent:
 
 ```bash
 python chatbot.py --message "Do you offer penetration testing?" --debug
 ```
+
+## Sample Chat
+
+```text
+You: hi
+Bot: Hello. I can help with cybersecurity services, basic security terms, pricing, and contact details.
+
+You: what services do you provide?
+Bot: We can help with penetration testing, vulnerability assessment, security monitoring, incident response, compliance readiness, and employee awareness training.
+
+You: what is included?
+Bot: A typical service includes scoping, assessment, evidence collection, risk ranking, remediation guidance, and a final report.
+
+You: what is hashing?
+Bot: Hashing creates a fixed-length fingerprint of data. Good hashes are one-way, which is why they are useful for password storage and integrity checks.
+```
+
+## What It Can Answer
+
+| Topic | Example questions |
+| --- | --- |
+| Greetings | `hello`, `is anyone there?` |
+| Services | `what services do you provide?` |
+| Penetration testing | `tell me about pen testing` |
+| Vulnerability assessment | `scan for vulnerabilities` |
+| Incident response | `we have been hacked` |
+| Cryptography | `what is cryptography?` |
+| Hashing | `difference between hashing and encryption` |
+| Phishing | `what is phishing?` |
+| Pricing | `how much does it cost?` |
+| Contact | `book a consultation` |
+
+## Project Files
+
+```text
+AI-Chatbot/
+├── chatbot.py          # Chatbot engine and command-line app
+├── intents.json        # Intents, user patterns, and bot responses
+├── test_chatbot.py     # Automated checks for core behavior
+├── requirements.txt    # Runtime requirements
+├── Chatbot.ipynb       # Notebook version
+├── Report.docx         # Project report
+└── README.md
+```
+
+## Requirements
+
+- Python 3.10 or newer
+- No external packages needed for `chatbot.py`
 
 ## Run Tests
 
@@ -45,31 +79,63 @@ python chatbot.py --message "Do you offer penetration testing?" --debug
 python -m unittest
 ```
 
-## How It Works
+Expected result:
 
-The chatbot loads `intents.json`, tokenizes each example phrase, and compares user messages against those phrases. It scores candidate intents using token coverage and similarity, then returns a matching response when confidence is high enough.
+```text
+Ran 3 tests
 
-It also supports simple context. For example, after a user asks about services, a follow-up like `What is included?` can be answered as a service-specific follow-up.
+OK
+```
 
-## Customize the Bot
+## How The Chatbot Works
 
-Edit `intents.json` to add or improve knowledge:
+The chatbot reads conversation data from `intents.json`. Each intent contains:
 
-1. Add a new intent object with a unique `tag`.
-2. Add several realistic `patterns` users might type.
-3. Add one or more `responses`.
-4. Run `python -m unittest` and try a few manual prompts.
+- a `tag` that names the intent
+- `patterns` that represent possible user messages
+- `responses` the bot can send back
+- optional context fields for follow-up questions
 
-Example:
+When a user sends a message, the bot tokenizes the text, compares it with known patterns, scores the best intent, and returns a matching response. If the score is too low, it sends a fallback response.
+
+## Add A New Intent
+
+Open `intents.json` and add a new block inside the `intents` list:
 
 ```json
 {
   "tag": "cloud_security",
-  "patterns": ["cloud security review", "aws security audit", "azure hardening"],
-  "responses": ["Cloud security reviews check identity, network exposure, logging, encryption, and configuration risk."]
+  "patterns": [
+    "cloud security review",
+    "aws security audit",
+    "azure hardening",
+    "cloud misconfiguration check"
+  ],
+  "responses": [
+    "Cloud security reviews check identity, network exposure, logging, encryption, and configuration risk."
+  ]
 }
 ```
 
-## Notes
+Then test it:
 
-The notebook references `intents.json`; the new file in this repo restores that missing dependency. For day-to-day use, prefer `chatbot.py` because it does not require legacy TensorFlow or tflearn packages.
+```bash
+python chatbot.py --message "aws security audit" --debug
+```
+
+## Useful Commands
+
+| Task | Command |
+| --- | --- |
+| Ask one question | `python chatbot.py --message "What is phishing?"` |
+| Start chat mode | `python chatbot.py` |
+| Show intent confidence | `python chatbot.py --message "pricing" --debug` |
+| Run tests | `python -m unittest` |
+
+## Future Ideas
+
+- Add a web interface with Flask or FastAPI
+- Store chat history for analytics
+- Add more cybersecurity service intents
+- Connect the bot to a real support form
+- Improve matching with machine learning or embeddings
