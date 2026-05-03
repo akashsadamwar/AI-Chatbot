@@ -1,0 +1,206 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello",
+        "hi",
+        "hey",
+        "good morning",
+        "good evening",
+        "is anyone there"
+      ],
+      "responses": [
+        "Hello. I can help with cybersecurity services, basic security terms, pricing, and contact details.",
+        "Hi. Ask me about penetration testing, incident response, cryptography, hashing, or security support."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "thanks bye",
+        "exit"
+      ],
+      "responses": [
+        "Goodbye. Stay secure.",
+        "Thanks for visiting. Reach out any time you need security guidance."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "that helped",
+        "appreciate it"
+      ],
+      "responses": [
+        "You are welcome.",
+        "Glad I could help."
+      ]
+    },
+    {
+      "tag": "services",
+      "patterns": [
+        "what services do you provide",
+        "cybersecurity services",
+        "security consulting",
+        "do you offer penetration testing",
+        "what can your company do",
+        "network security service"
+      ],
+      "responses": [
+        "We can help with penetration testing, vulnerability assessment, security monitoring, incident response, compliance readiness, and employee awareness training.",
+        "Our main services are web and network testing, risk assessment, incident response planning, managed monitoring, and security training."
+      ],
+      "context_set": "services"
+    },
+    {
+      "tag": "penetration_testing",
+      "patterns": [
+        "what is penetration testing",
+        "tell me about pen testing",
+        "ethical hacking service",
+        "website penetration test",
+        "network penetration test"
+      ],
+      "responses": [
+        "Penetration testing is an authorized security exercise where specialists try to find exploitable weaknesses before attackers do.",
+        "A penetration test simulates real attack paths, then reports the risk, evidence, and recommended fixes."
+      ]
+    },
+    {
+      "tag": "vulnerability_assessment",
+      "patterns": [
+        "what is vulnerability assessment",
+        "scan for vulnerabilities",
+        "find security weaknesses",
+        "vulnerability scan",
+        "risk assessment"
+      ],
+      "responses": [
+        "A vulnerability assessment identifies, ranks, and explains security weaknesses so teams can prioritize fixes.",
+        "Vulnerability assessment focuses on discovering and prioritizing weaknesses across systems, applications, and networks."
+      ]
+    },
+    {
+      "tag": "incident_response",
+      "patterns": [
+        "we have been hacked",
+        "incident response",
+        "data breach help",
+        "malware infection",
+        "ransomware attack",
+        "security emergency"
+      ],
+      "responses": [
+        "For an active incident, isolate affected systems, preserve logs, avoid wiping evidence, and contact the response team immediately.",
+        "Incident response helps contain the attack, investigate root cause, remove threats, and restore operations safely."
+      ]
+    },
+    {
+      "tag": "cryptography",
+      "patterns": [
+        "what is cryptography",
+        "explain cryptography",
+        "encryption meaning",
+        "what does encryption do",
+        "secure communication"
+      ],
+      "responses": [
+        "Cryptography protects information by transforming it so only authorized parties can read or verify it.",
+        "Encryption is a cryptographic technique that turns readable data into protected data using keys."
+      ]
+    },
+    {
+      "tag": "hashing",
+      "patterns": [
+        "what is hashing",
+        "hash function",
+        "password hashing",
+        "difference between hashing and encryption",
+        "explain hash"
+      ],
+      "responses": [
+        "Hashing creates a fixed-length fingerprint of data. Good hashes are one-way, which is why they are useful for password storage and integrity checks.",
+        "Unlike encryption, hashing is not meant to be reversed. It helps verify that data has not changed."
+      ]
+    },
+    {
+      "tag": "phishing",
+      "patterns": [
+        "what is phishing",
+        "suspicious email",
+        "fake login page",
+        "phishing attack",
+        "email security"
+      ],
+      "responses": [
+        "Phishing is a social engineering attack that tricks people into sharing credentials, money, or sensitive information.",
+        "Treat unexpected links, urgent payment requests, and login prompts with caution. Verify through a trusted channel."
+      ]
+    },
+    {
+      "tag": "pricing",
+      "patterns": [
+        "how much does it cost",
+        "pricing",
+        "service price",
+        "quote",
+        "package cost",
+        "budget"
+      ],
+      "responses": [
+        "Pricing depends on scope, assets, urgency, and reporting depth. Share the systems you need reviewed and we can prepare a quote.",
+        "We can estimate cost after knowing the number of applications, networks, cloud accounts, or users in scope."
+      ],
+      "context_set": "pricing"
+    },
+    {
+      "tag": "contact",
+      "patterns": [
+        "contact",
+        "how can I reach you",
+        "phone number",
+        "email address",
+        "book a consultation",
+        "schedule meeting"
+      ],
+      "responses": [
+        "You can contact the security team through the company support email or schedule a consultation with the sales team.",
+        "Please share your name, organization, contact details, and a short description of your security need."
+      ]
+    },
+    {
+      "tag": "service_follow_up",
+      "patterns": [
+        "tell me more",
+        "more details",
+        "how does it work",
+        "what is included"
+      ],
+      "responses": [
+        "A typical service includes scoping, assessment, evidence collection, risk ranking, remediation guidance, and a final report.",
+        "The process usually starts with scope confirmation, then testing or review, then a findings walkthrough with recommended fixes."
+      ],
+      "context_filter": "services"
+    },
+    {
+      "tag": "pricing_follow_up",
+      "patterns": [
+        "what information do you need",
+        "what affects the price",
+        "can you estimate",
+        "what details should I send"
+      ],
+      "responses": [
+        "For pricing, send the asset count, environment type, testing goal, deadline, compliance needs, and whether retesting is required.",
+        "The biggest price drivers are scope size, complexity, urgency, reporting expectations, and whether after-hours support is needed."
+      ],
+      "context_filter": "pricing"
+    }
+  ]
+}

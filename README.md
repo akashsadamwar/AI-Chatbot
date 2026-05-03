@@ -1,37 +1,75 @@
-# AI Chatbot
-This is my Artificial Intelligence Assignment.
+# AI Cybersecurity Chatbot
 
-In this Assignment I build an AI contextual Chatbot using the tensorflow and tflearn library
-I used the concepts of Natural Language Processing and Neural Network to build it.
-The intents file that we used for training is made by us.
+An intent-based chatbot for a cybersecurity services company. It can answer common customer questions about services, penetration testing, incident response, cryptography, hashing, phishing, pricing, and contact details.
 
-# Dependencies
-1. pip3 install nltk
-2. pip3 install tensorflow==1.13.2
-3. pip3 install numpy
-4. pip3 install tflearn
-5. pip3 install random
-6. pip3 install json
+The original assignment notebook is still included, but the project now has a modern, dependency-free Python implementation that is much easier to run than the old TensorFlow 1.x/tflearn workflow.
 
-# Use Cases
-In this technological world every industry run behind AI and automation. One of the best application of integration of AI and Automation would be Chatbots. These are heavily used now-a-days. There are many diferent use cases of Chatbots in indutries. Some of them are,
+## Project Structure
 
-1. Saves labour work
-2. Provides 24x7 support
-3. Instant service
-4. Can entertain more number of people at same time
-5. Easy Communication, etc
+| File | Purpose |
+| --- | --- |
+| `chatbot.py` | Main chatbot engine and command-line interface |
+| `intents.json` | Training phrases and responses grouped by intent |
+| `test_chatbot.py` | Small regression test suite |
+| `Chatbot.ipynb` | Original notebook version of the assignment |
+| `Report.docx` | Assignment report |
 
-# How to run ?
-To run this application you can use jupyter notebook and open this file with jupyter notebook. Run each cell of notebook.
-After you run every cell, you can call response() method and put your query within it.
-for eg : 
+## Requirements
 
-response("What is the location of your company?")
+- Python 3.10 or newer
+- No third-party Python packages required
 
+## Run the Chatbot
 
-This Chatbot is primarly focused for an CyberSecurity based Industry. It can be a customer care Chatbot by using which you can know which kind of services does the Cyber Industry provides. Also you can use this chatbot to know some basic terminologies in Cyber Industry like ;
-What is cryptography ?, What is Hashing ?, etc. 
+Send one message:
 
-Also by using Flask or with other web technologies you can use this chatbot to embeed in your website and can change the intent file as per your requirement and enhace the performance of your website.
-Now-a-days everything getting automated. One of the best example of automation would be Chatbots. In this technological world where every thing is being automated you can also automate customer services by using an AI Chatbot. 
+```bash
+python chatbot.py --message "What is cryptography?"
+```
+
+Start an interactive chat:
+
+```bash
+python chatbot.py
+```
+
+Show the predicted intent and confidence:
+
+```bash
+python chatbot.py --message "Do you offer penetration testing?" --debug
+```
+
+## Run Tests
+
+```bash
+python -m unittest
+```
+
+## How It Works
+
+The chatbot loads `intents.json`, tokenizes each example phrase, and compares user messages against those phrases. It scores candidate intents using token coverage and similarity, then returns a matching response when confidence is high enough.
+
+It also supports simple context. For example, after a user asks about services, a follow-up like `What is included?` can be answered as a service-specific follow-up.
+
+## Customize the Bot
+
+Edit `intents.json` to add or improve knowledge:
+
+1. Add a new intent object with a unique `tag`.
+2. Add several realistic `patterns` users might type.
+3. Add one or more `responses`.
+4. Run `python -m unittest` and try a few manual prompts.
+
+Example:
+
+```json
+{
+  "tag": "cloud_security",
+  "patterns": ["cloud security review", "aws security audit", "azure hardening"],
+  "responses": ["Cloud security reviews check identity, network exposure, logging, encryption, and configuration risk."]
+}
+```
+
+## Notes
+
+The notebook references `intents.json`; the new file in this repo restores that missing dependency. For day-to-day use, prefer `chatbot.py` because it does not require legacy TensorFlow or tflearn packages.
